@@ -52,9 +52,10 @@ def _post(payload: dict) -> dict:
 
 
 # Plain implementations (easy to unit-test); the MCP tools below just wrap them.
-def do_done(message: str = "", title: str = "Done!", seconds: float = 6.0) -> str:
+def do_done(message: str = "", title: str = "Done!", seconds: float = 6.0,
+            style: str = "draw") -> str:
     try:
-        _post({"title": title, "message": message, "seconds": seconds})
+        _post({"title": title, "message": message, "seconds": seconds, "style": style})
         return f"🐱 donecat shown: {title} {message}".strip()
     except urllib.error.URLError as exc:
         return (
@@ -75,15 +76,17 @@ def do_ping() -> str:
 
 
 @mcp.tool()
-def done(message: str = "", title: str = "Done!", seconds: float = 6.0) -> str:
+def done(message: str = "", title: str = "Done!", seconds: float = 6.0,
+         style: str = "draw") -> str:
     """Throw the giant cat on screen as a 'task finished' alarm.
 
     Args:
         message: optional line under the title (e.g. what finished).
         title: big headline, defaults to "Done!".
         seconds: how long the cat stays before it fades out.
+        style: "draw" for the illustrated cat (default) or "real" for the photo kitten.
     """
-    return do_done(message=message, title=title, seconds=seconds)
+    return do_done(message=message, title=title, seconds=seconds, style=style)
 
 
 @mcp.tool()

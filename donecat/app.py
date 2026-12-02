@@ -77,8 +77,12 @@ def _serve(host: str, port: int) -> ThreadingHTTPServer:
 # --------------------------------------------------------------------------- #
 # The giant cat (AppKit). Imported lazily so this stays optional.
 # --------------------------------------------------------------------------- #
-def _big_cat_image_path() -> Optional[str]:
-    for name in ("cat-big.png", "cat-big.jpg", "cat-big.jpeg"):
+def _big_cat_image_path(style: str = "draw") -> Optional[str]:
+    """Pick the fullscreen cat. style="real" is the photo kitten, else the drawing."""
+    real = ("cat-real.png", "cat-real.jpg")
+    draw = ("cat-big.png", "cat-big.jpg", "cat-big.jpeg")
+    order = (real + draw) if str(style).lower() in ("real", "photo", "photo-real") else (draw + real)
+    for name in order:
         p = ASSETS / name
         if p.exists():
             return str(p)
@@ -99,7 +103,7 @@ def _play_sound(name: str = "Hero") -> None:
 
 
 def show_big_cat(title: str = "", message: str = "", seconds: float = 6.0,
-                 sound: bool = True) -> None:
+                 sound: bool = True, style: str = "draw") -> None:
     """Fill every screen with the giant cat. Must run on the main thread."""
     from AppKit import (
         NSApp,
@@ -120,7 +124,7 @@ def show_big_cat(title: str = "", message: str = "", seconds: float = 6.0,
     if sound:
         _play_sound()
 
-    img_path = _big_cat_image_path()
+    img_path = _big_cat_image_path(style)
     windows = []
     for screen in NSScreen.screens():
         frame = screen.frame()
@@ -244,6 +248,7 @@ def main() -> None:
                         message=str(data.get("message", "")),
                         seconds=float(data.get("seconds", 6)),
                         sound=bool(data.get("sound", True)),
+                        style=str(data.get("style", os.environ.get("DONECAT_STYLE", "draw"))),
                     )
             except queue.Empty:
                 pass

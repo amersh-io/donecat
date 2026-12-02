@@ -95,11 +95,25 @@ curl -s -X POST localhost:8787/alert \
 
 Alert fields (all optional): `title`, `message`, `seconds`, `sound`.
 
+## Two cats
+
+The fullscreen cat comes in two styles — pass `style` on the alert (or set
+`DONECAT_STYLE`):
+
+| style           | image                        |
+|-----------------|------------------------------|
+| `draw` (default)| `donecat/assets/cat-big.png` (illustrated "Task Done!") |
+| `real`          | `donecat/assets/cat-real.png` (photo kitten, paws up)   |
+
+```bash
+curl -s -X POST localhost:8787/alert -d '{"title":"Done!","style":"real"}'
+```
+
 ## Art
 
-The cats are generated. The giant cat is `donecat/assets/cat-big.png`; the menu
-bar frames are sliced from `art/run-sheet.png` by `tools/make_frames.py` into
-`donecat/assets/run_0.png` … `run_4.png`. Re-slice with:
+The cats are generated. The menu bar frames are sliced from `art/run-sheet.png`
+by `tools/make_frames.py` into `donecat/assets/run_0.png` … `run_4.png`.
+Re-slice with:
 
 ```bash
 pip install Pillow
