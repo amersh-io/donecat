@@ -133,7 +133,8 @@ def show_big_cat(title: str = "", message: str = "", seconds: float = 6.0,
         )
         win.setLevel_(NSScreenSaverWindowLevel)
         win.setOpaque_(False)
-        win.setBackgroundColor_(NSColor.colorWithCalibratedWhite_alpha_(0.05, 0.92))
+        # A gentle dim so the cat clearly floats on screen — not a dark box.
+        win.setBackgroundColor_(NSColor.colorWithCalibratedWhite_alpha_(0.0, 0.5))
         win.setIgnoresMouseEvents_(False)
 
         content = win.contentView()
